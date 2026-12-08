@@ -1,26 +1,46 @@
 # Pseudocode: Sistem Manajemen Perlombaan Mahasiswa
 
-## Struktur Data
+## Deklarasi Global
 
 ```text
-STRUCT Lomba   : id, nama, tanggal
-STRUCT Peserta : id, nama, nim, idLomba, nilai, sudahDinilai
+STRUKTUR Lomba
+    id       : integer
+    nama     : string[50]
+    tanggal  : string[20]
+AKHIR STRUKTUR
 
-lomba[100], peserta[100]
-jumlahLomba <- 0
-jumlahPeserta <- 0
+STRUKTUR Peserta
+    id           : integer
+    nama         : string[50]
+    nim          : string[20]
+    idLomba      : integer
+    nilai        : float
+    sudahDinilai : integer
+AKHIR STRUKTUR
+
+DEKLARASIKAN:
+    lomba[100]   : array of Lomba
+    peserta[100] : array of Peserta
+
+    jumlahLomba   <- 0
+    jumlahPeserta <- 0
 ```
 
 ## Program Utama
 
 ```text
-MULAI
+PROGRAM SistemManajemenPerlombaan
+DEKLARASIKAN:
+    pilihan : integer
+ALGORITMA
     ULANGI
         TAMPILKAN menu 1 sampai 9
         BACA pilihan
-        JIKA pilihan bukan angka MAKA pilihan <- 0, buang sisa input
-
-        PILIH pilihan
+        JIKA input bukan angka MAKA
+            pilihan <- 0
+            buang sisa baris input
+        AKHIR JIKA
+        PILIH pilihan DARI
             1 : tambahLomba()
             2 : tampilLomba()
             3 : tambahPeserta()
@@ -31,6 +51,7 @@ MULAI
             8 : rekapNilai()
             9 : TAMPILKAN "Terima kasih"
             LAINNYA : TAMPILKAN "Pilihan tidak valid"
-    SAMPAI pilihan == 9
-SELESAI
+        AKHIR PILIH
+    SAMPAI pilihan = 9
+AKHIR PROGRAM
 ```
