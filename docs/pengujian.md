@@ -1,6 +1,11 @@
 # Laporan Pengujian
 ## Sistem Manajemen Perlombaan Mahasiswa
 
+
+**Nama : Banu Riyadi**
+**Mata Kuliah : Algoritma dan Pemrograman**
+
+
 ### 1. Tujuan Pengujian
 
 Pengujian ini dibuat untuk memastikan semua fitur di program Sistem Manajemen Perlombaan Mahasiswa berjalan sesuai fungsinya. Yang diuji meliputi pengelolaan data lomba dan peserta, pemberian nilai, pencarian peserta, ranking, dan rekap nilai.

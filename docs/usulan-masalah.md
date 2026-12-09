@@ -1,5 +1,10 @@
 # Usulan Masalah: Sistem Manajemen Perlombaan Mahasiswa
 
+
+**Nama : Banu Riyadi**
+**Mata Kuliah : Algoritma dan Pemrograman**
+
+
 ## 1. Masalah
 
 Panitia perlombaan mahasiswa perlu mengelola data lomba, peserta, dan nilai. Jika dicatat secara manual, dapat terjadi:
@@ -18,33 +23,14 @@ Panitia perlombaan mahasiswa perlu mengelola data lomba, peserta, dan nilai. Jik
 
 ## 3. Bukti Konteks
 
-**Skenario:** satu kegiatan mahasiswa mengadakan beberapa lomba. Panitia harus mendaftarkan peserta, mencatat nilai, lalu mengumumkan peringkat tiap lomba. Semakin banyak peserta, semakin besar risiko salah catat dan salah urut jika dikerjakan manual.
+**Pengalaman pribadi:** Saya pernah ikut sebagai panitia Clavesta (classmeet saat SMA) pada 19 Juni 2025. Ada peserta yang salah menulis nomor induk (NIS) saat mendaftar, sehingga datanya harus diperiksa ulang. Mencari data seorang peserta juga memakan waktu karena daftar harus dicek satu per satu, dan terjadi kesalahan saat mengurutkan peringkat serta menghitung rata-rata, nilai tertinggi, dan nilai terendah. Masalah serupa bisa terjadi pada lomba mahasiswa, di mana nomor induknya adalah NIM. Karena itu saya membuat program yang menolak NIM ganda, mencari peserta berdasarkan NIM, dan menyusun peringkat serta rekap nilai secara otomatis.
 
-**Pengalaman pribadi:** Saya pernah mengalami kendala saat mengadakan event
-perlombaan. Ada peserta yang mendaftar dengan penulisan NIS yang typo, 
-sehingga data harus diperiksa ulang. Mencari data seorang peserta juga memakan waktu
-lama karena daftar harus dicek satu per satu. Selain itu, terjadi kesalahan
-saat mengurutkan peringkat serta saat menghitung rata-rata, nilai tertinggi, dan
-nilai terendah. Dari pengalaman tersebut, karena saya juga sudah menjadi mahasiswa
-saya merancang program yang dapat menolak
-NIM ganda, mencari peserta berdasarkan NIM, dan menyusun peringkat serta rekap nilai
-secara otomatis.
 
-**Nama kegiatan dan waktu:** Clavesta (Classmeet pada saat SMA), 19 Juni 2025
+Program juga memvalidasi pilihan menu, input angka pada ID dan nilai, ID yang tidak ditemukan, data kosong, dan kapasitas penuh.
 
 ## 4. Solusi
 
-Program terminal berbahasa C dengan menu berulang:
-
-1. Tambahkan perlombaan
-2. Tampilkan perlombaan
-3. Tambahkan peserta (NIM ganda ditolak)
-4. Tampilkan peserta
-5. Tambahkan nilai (rentang 0-100)
-6. Ranking peserta per lomba
-7. Cari peserta berdasarkan NIM
-8. Rekap nilai per lomba
-9. Keluar
+Program terminal berbahasa C dengan menu berulang untuk menambah dan menampilkan lomba dan peserta, memberi nilai, menampilkan ranking per lomba, mencari peserta berdasarkan NIM, dan merekap nilai per lomba. NIM ganda ditolak saat pendaftaran.
 
 Program juga memvalidasi pilihan menu, input angka pada ID dan nilai, ID yang tidak ditemukan, data kosong, dan kapasitas penuh.
 
@@ -81,4 +67,4 @@ Tertera pada baris ke 253-261, saya menggunakan 'Bubble sorting' untuk mengurutk
 
 - Tertera pada baris ke 53-61, saya memakai `cariIndexLomba` untuk mencari posisi data lomba berdasarkan ID Lomba
 - Tertera pada baris ke 63-71, saya memakai `cariIndexPeserta` untuk mencari posisi data peserta berdasarkan ID Peserta
-- Tertera pada baris ke 276-206, saya memakai `cariPeserta` untuk mencari dan menampilkan informasi peserta berdasarkan NIM
+- Tertera pada baris ke 276-306, saya memakai `cariPeserta` untuk mencari dan menampilkan informasi peserta berdasarkan NIM

@@ -1,9 +1,14 @@
 # Catatan Proses Sistem Manajemen Perlombaan Mahasiswa
 
-## Hari Minggu Tanggal 1 November 2026 (Mencari Ide)
+
+**Nama : Banu Riyadi**
+**Mata Kuliah : Algoritma dan Pemrograman**
+
+
+## Hari Selasa Tanggal 1 November 2026 (Mencari Ide)
 * Brainstorming ide, mencari ide yang akan saya gunakan untuk project akhir alpro saya.
 
-## Hari Senin Tanggal 2 Desember 2026 (Membuat Struktur)
+## Hari Rabu Tanggal 2 Desember 2026 (Membuat Struktur)
 * Menbuat struktur pada Visual Studio Code, seperti membuat file `docs` dan `src`.
 
 ## Hari Minggu Tanggal 6 Desember 2026 (Menemukan Beberapa Struktur)
@@ -25,6 +30,6 @@
 * Memahami apa saja yang akan di masukkan ke laporan. 
 * Mencoba kode jika ada masalah jadi langsung bisa di selesaikan
 
-## Hari Rabu Tanggal 9 Desember 2026 (Menyelesaikan Keseluruhan Tugas)
+## Hari Rabu Tanggal 9 Desember 2026 (Final Progres)
 * Memperbaiki beberapa kesalahan di kode saya & merubah isi kode
 * Menyelesaikan kode final, README, laporan, pengujian, catatan proses, penggunaan ai, dan membuat video

@@ -1,5 +1,10 @@
 # Pseudocode: Sistem Manajemen Perlombaan Mahasiswa
 
+
+**Nama : Banu Riyadi**
+**Mata Kuliah : Algoritma dan Pemrograman**
+
+
 ## Deklarasi Global
 
 ```text
@@ -363,6 +368,31 @@ ALGORITMA
     SAMPAI pilihan = 9
 AKHIR PROGRAM
 ```
+
+## Struktur Data
+
+Data disimpan di dua struct, masing-masing dalam array berkapasitas 100.
+
+```c
+struct Lomba {
+    int id;
+    char nama[50];
+    char tanggal[20];
+};
+
+struct Peserta {
+    int id;
+    char nama[50];
+    char nim[20];
+    int idLomba;
+    float nilai;
+    int sudahDinilai;
+};
+```
+
+- `idLomba` di struct `Peserta` menghubungkan peserta ke lomba yang dia ikuti (satu lomba bisa punya banyak peserta).
+- `sudahDinilai` dipakai supaya peserta yang belum dinilai bisa dibedakan dari peserta yang dapat nilai 0.
+- ID lomba dan ID peserta dibuat otomatis oleh program.
 
 ## Daftar fungsi yang saya gunakan 
 

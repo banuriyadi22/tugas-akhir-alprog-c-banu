@@ -1,15 +1,14 @@
 # Laporan Penggunaan AI
 ## Proyek Akhir: Sistem Manajemen Perlombaan Mahasiswa
 
-Nama : Banu Riyadi
-NIM : 2604554
-Mata Kuliah : Algoritma dan Pemrograman
-AI yang digunakan : Claude 
+**Nama : Banu Riyadi**
+**Mata Kuliah : Algoritma dan Pemrograman**
+**AI yang digunakan : Claude**
 
 
 ## Pendahuluan
 
-Di proyek ini saya memakai AI sebagai teman belajar dan pengecek, bukan untuk menggantikan proses mengerjakan. dengan menanyakan beberapa pertanyaan seperti penjelasan syntax Markdown, struktur awal projek sistem manajemen perlombaan mahasiswa, dan juga saran pengganti scanf agar bisa membaca spasi.
+Di proyek ini saya memakai AI sebagai teman belajar dan pengecek, bukan untuk menggantikan proses mengerjakan. saya juga menggunakan AI untuk memahami konsep, menyusun rancangan, dan memeriksa hasil implementasi. dengan menanyakan beberapa pertanyaan seperti penjelasan syntax Markdown, struktur awal projek sistem manajemen perlombaan mahasiswa, dan juga saran pengganti scanf agar bisa membaca spasi.
 
 
 ## 1. Penjelasan Syntax Markdown
@@ -165,8 +164,9 @@ nama[i] = '\0';
 
 ### Bagian yang saya ambil
 
-- Saya memakai **Pilihan A** (`" %49[^\n]"`) untuk semua input teks (nama lomba, tanggal, nama peserta, NIM, dan NIM pencarian).
-- Alasannya, program saya memakai `scanf` untuk membaca angka di banyak tempat. Spasi di depan format otomatis melewati sisa baris baru, jadi tidak perlu kode pembersih buffer tambahan. Kalau pakai `fgets`, saya harus membersihkan buffer tiap habis membaca angka.
+- Saya menggunakan `scanf(" %49[^\n]", nama)` untuk membaca nama lomba dan nama peserta yang mengandung spasi. Untuk tanggal dan NIM, saya menyesuaikan batas karakter dengan ukuran array yang digunakan. Dengan adanya spasi di awal format, sisa baris baru dari input sebelumnya bisa dilewati, sehingga saya tidak perlu menambahkan kode untuk membersihkan buffer setiap kali membaca teks.
+
+- Kalau menggunakan `fgets()`, saya perlu menangani sisa karakter baris baru dari input sebelumnya agar tidak terbaca sebagai input teks berikutnya. Jadi, saya memilih `scanf()` karena lebih sesuai dengan cara input yang sudah dipakai dalam program saya.
 
 ### Hasil dan kekurangan yang ditemukan
 

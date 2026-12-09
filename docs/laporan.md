@@ -1,9 +1,10 @@
 # LAPORAN PROYEK AKHIR
 ## Sistem Manajemen Perlombaan Mahasiswa (Program Terminal Bahasa C)
 
-Nama : Banu Riyadi
-NIM : 2604554
-Mata Kuliah : Algoritma dan Pemrograman
+
+**Nama : Banu Riyadi**
+**Mata Kuliah : Algoritma dan Pemrograman**
+
 
 ## 1. Analisis Masalah dan Bukti Empathize
 
@@ -163,11 +164,12 @@ Satu lomba bisa punya banyak peserta, tetapi satu peserta hanya terdaftar di sat
 
 ## 5. Kendala yang Dialami
 
-Saat pertama kali membuat input nama, saya memakai `scanf("%s")`. Ternyata nama yang punya spasi jadi terpotong, misalnya "Budi Santoso" hanya tersimpan sebagai "Budi". Saya mengatasinya dengan mengganti formatnya menjadi `scanf(" %49[^\n]")` supaya satu baris dibaca penuh. Angka 49 juga membatasi jumlah karakter agar tidak melebihi ukuran array. Beberapa kali code error dikarenakan kesalahan kecil seperti lupa menambahkan `;` ataupun `""`.
+Saat pertama kali membuat input nama, saya memakai `scanf("%s")`. Ternyata nama yang punya spasi jadi terpotong, misalnya "Budi Santoso" hanya tersimpan sebagai "Budi". Saya mengatasinya dengan mengganti formatnya menjadi `scanf(" %49[^\n]", )` supaya satu baris dibaca penuh. Angka 49 juga membatasi jumlah karakter agar tidak melebihi ukuran array. Beberapa kali code error dikarenakan kesalahan kecil seperti lupa menambahkan `;` ataupun `""`.
 
 ## 6. Penutup
 
 Program ini dibuat untuk menjawab masalah yang saya temui langsung saat mengurus lomba, yaitu Nomor induk ganda, pencarian data yang lama, salah urut peringkat, dan salah hitung rekap. Untuk pengembangan berikutnya, program bisa ditambah fitur simpan ke file, edit dan hapus data, serta dukungan agar satu peserta bisa mengikuti lebih dari satu lomba.
 
-Link GitHub : 
-Link video demo : 
+Link GitHub : [Github banuriyadi22](https://github.com/banuriyadi22/tugas-akhir-alprog-c-banu)
+
+Link video demo : [Video Demonstrasi melalui Instagram](https://www.instagram.com/reel/DguVWhzz3Fj/?avpt=MWNybjFsNG0za2xqeA==) 
