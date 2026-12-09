@@ -410,3 +410,460 @@ struct Peserta {
 12. Fungsi `cariPeserta()` untuk mencari dan menampilkan data peserta berdasarkan NIM
 13. Fungsi `rekapNilai()` untuk menampilkan rekap peserta dan statistik nilai setiap lomba 
 14. Fungsi `main()` untuk menampilakan menu utama dan menjalankan fungsi sesuai pilihan pengguna
+
+
+## Kode Non Final
+
+
+```c
+#include <stdio.h>
+
+struct Lomba {
+    int id;
+    char nama[50];
+    char tanggal[20];
+};
+
+struct Peserta {
+    int id;
+    char nama[50];
+    char nim[20];
+    int idLomba;
+    float nilai;
+    int sudahDinilai;
+};
+
+struct Lomba lomba[100];
+struct Peserta peserta[100];
+
+int jumlahLomba = 0;
+int jumlahPeserta = 0;
+
+// Fungsi untuk mencari ID lomba
+int cariIndexLomba(int id) {
+    int i;
+
+    for (i = 0; i < jumlahLomba; i++) {
+        if (lomba[i].id == id) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+// Fungsi untuk mencari ID peserta
+int cariIndexPeserta(int id) {
+    int i;
+
+    for (i = 0; i < jumlahPeserta; i++) {
+        if (peserta[i].id == id) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+// Menambahkan data perlombaan
+void tambahLomba() {
+    if (jumlahLomba >= 100) {
+        printf("Data lomba sudah penuh!\n");
+        return;
+    }
+
+    lomba[jumlahLomba].id = jumlahLomba + 1;
+
+    printf("\n=== TAMBAH LOMBA ===\n");
+
+    printf("Nama lomba: ");
+    scanf(" %49[^\n]", lomba[jumlahLomba].nama);
+
+    printf("Tanggal lomba: ");
+    scanf(" %19[^\n]", lomba[jumlahLomba].tanggal);
+
+    jumlahLomba++;
+
+    printf("Lomba berhasil ditambahkan!\n");
+}
+
+// Menampilkan daftar perlombaan
+void tampilLomba() {
+    int i;
+
+    printf("\n=== DAFTAR LOMBA ===\n");
+
+    if (jumlahLomba == 0) {
+        printf("Belum ada data lomba.\n");
+        return;
+    }
+
+    for (i = 0; i < jumlahLomba; i++) {
+        printf("\nID      : %d\n", lomba[i].id);
+        printf("Nama    : %s\n", lomba[i].nama);
+        printf("Tanggal : %s\n", lomba[i].tanggal);
+    }
+}
+
+// Menambahkan peserta
+void tambahPeserta() {
+    int idLomba;
+    int i;
+    char nimBaru[20];
+
+    if (jumlahLomba == 0) {
+        printf("Tambahkan lomba terlebih dahulu!\n");
+        return;
+    }
+
+    if (jumlahPeserta >= 100) {
+        printf("Data peserta sudah penuh!\n");
+        return;
+    }
+
+    tampilLomba();
+
+    printf("\n=== TAMBAH PESERTA ===\n");
+
+    printf("ID lomba yang diikuti: ");
+    scanf("%d", &idLomba);
+
+    if (cariIndexLomba(idLomba) == -1) {
+        printf("ID lomba tidak ditemukan!\n");
+        return;
+    }
+
+    printf("Nama peserta: ");
+    scanf(" %49[^\n]", peserta[jumlahPeserta].nama);
+
+    printf("NIM peserta: ");
+    scanf(" %19[^\n]", nimBaru);
+
+    for (i = 0; i < jumlahPeserta; i++) {
+        int j = 0;
+
+        while (peserta[i].nim[j] == nimBaru[j] &&
+               peserta[i].nim[j] != '\0') {
+            j++;
+        }
+
+        if (peserta[i].nim[j] == '\0' &&
+            nimBaru[j] == '\0') {
+            printf("NIM sudah terdaftar!\n");
+            return;
+        }
+    }
+
+    i = 0;
+
+    while (nimBaru[i] != '\0') {
+        peserta[jumlahPeserta].nim[i] = nimBaru[i];
+        i++;
+    }
+
+    peserta[jumlahPeserta].nim[i] = '\0';
+
+    peserta[jumlahPeserta].id = jumlahPeserta + 1;
+    peserta[jumlahPeserta].idLomba = idLomba;
+    peserta[jumlahPeserta].nilai = 0;
+    peserta[jumlahPeserta].sudahDinilai = 0;
+
+    jumlahPeserta++;
+
+    printf("Peserta berhasil ditambahkan!\n");
+}
+
+// Menampilkan daftar peserta
+void tampilPeserta() {
+    int i;
+    int idx;
+
+    printf("\n=== DAFTAR PESERTA ===\n");
+
+    if (jumlahPeserta == 0) {
+        printf("Belum ada peserta.\n");
+        return;
+    }
+
+    for (i = 0; i < jumlahPeserta; i++) {
+        idx = cariIndexLomba(peserta[i].idLomba);
+
+        printf("\nID Peserta : %d\n", peserta[i].id);
+        printf("Nama       : %s\n", peserta[i].nama);
+        printf("NIM        : %s\n", peserta[i].nim);
+
+        if (idx != -1) {
+            printf("Lomba      : %s\n", lomba[idx].nama);
+        }
+
+        if (peserta[i].sudahDinilai == 1) {
+            printf("Nilai      : %.2f\n", peserta[i].nilai);
+        } else {
+            printf("Nilai      : Belum dinilai\n");
+        }
+    }
+}
+
+// Menambahkan nilai peserta
+void tambahNilai() {
+    int id;
+    int idx;
+    float nilai;
+
+    if (jumlahPeserta == 0) {
+        printf("Belum ada peserta.\n");
+        return;
+    }
+
+    tampilPeserta();
+
+    printf("\nID peserta yang akan dinilai: ");
+    scanf("%d", &id);
+
+    idx = cariIndexPeserta(id);
+
+    if (idx == -1) {
+        printf("ID peserta tidak ditemukan!\n");
+        return;
+    }
+
+    printf("Masukkan nilai (0-100): ");
+    scanf("%f", &nilai);
+
+    if (nilai < 0 || nilai > 100) {
+        printf("Nilai tidak valid!\n");
+        return;
+    }
+
+    peserta[idx].nilai = nilai;
+    peserta[idx].sudahDinilai = 1;
+
+    printf("Nilai berhasil disimpan!\n");
+}
+
+// Menampilkan ranking peserta
+void rankingPeserta() {
+    int idLomba;
+    int urut[100];
+    int jumlah = 0;
+    int i, j, temp;
+
+    if (jumlahLomba == 0) {
+        printf("Belum ada lomba.\n");
+        return;
+    }
+
+    tampilLomba();
+
+    printf("\nMasukkan ID lomba: ");
+    scanf("%d", &idLomba);
+
+    if (cariIndexLomba(idLomba) == -1) {
+        printf("Lomba tidak ditemukan!\n");
+        return;
+    }
+
+    for (i = 0; i < jumlahPeserta; i++) {
+        if (peserta[i].idLomba == idLomba &&
+            peserta[i].sudahDinilai == 1) {
+            urut[jumlah] = i;
+            jumlah++;
+        }
+    }
+
+    if (jumlah == 0) {
+        printf("Belum ada peserta yang dinilai.\n");
+        return;
+    }
+
+    // Mengurutkan nilai dari terbesar
+    for (i = 0; i < jumlah - 1; i++) {
+        for (j = 0; j < jumlah - i - 1; j++) {
+            if (peserta[urut[j]].nilai <
+                peserta[urut[j + 1]].nilai) {
+
+                temp = urut[j];
+                urut[j] = urut[j + 1];
+                urut[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\n=== RANKING PESERTA ===\n");
+
+    for (i = 0; i < jumlah; i++) {
+        printf("\nPeringkat : %d\n", i + 1);
+        printf("Nama      : %s\n", peserta[urut[i]].nama);
+        printf("NIM       : %s\n", peserta[urut[i]].nim);
+        printf("Nilai     : %.2f\n", peserta[urut[i]].nilai);
+    }
+}
+
+// Mencari peserta berdasarkan NIM
+void cariPeserta() {
+    char nim[20];
+    int i;
+    int idx;
+
+    printf("\nMasukkan NIM peserta: ");
+    scanf(" %19[^\n]", nim);
+
+    for (i = 0; i < jumlahPeserta; i++) {
+        int j = 0;
+
+        while (peserta[i].nim[j] == nim[j] &&
+               peserta[i].nim[j] != '\0') {
+            j++;
+        }
+
+        if (peserta[i].nim[j] == '\0' &&
+            nim[j] == '\0') {
+
+            idx = cariIndexLomba(peserta[i].idLomba);
+
+            printf("\nPeserta ditemukan!\n");
+            printf("ID    : %d\n", peserta[i].id);
+            printf("Nama  : %s\n", peserta[i].nama);
+            printf("NIM   : %s\n", peserta[i].nim);
+
+            if (idx != -1) {
+                printf("Lomba : %s\n", lomba[idx].nama);
+            }
+
+            if (peserta[i].sudahDinilai == 1) {
+                printf("Nilai : %.2f\n", peserta[i].nilai);
+            } else {
+                printf("Nilai : Belum dinilai\n");
+            }
+
+            return;
+        }
+    }
+
+    printf("Peserta tidak ditemukan!\n");
+}
+
+// Rekap nilai setiap perlombaan
+void rekapNilai() {
+    int i, j;
+    int jumlah;
+    int dinilai;
+
+    float total;
+    float tertinggi;
+    float terendah;
+
+    if (jumlahLomba == 0) {
+        printf("Belum ada lomba.\n");
+        return;
+    }
+
+    printf("\n=== REKAP NILAI ===\n");
+
+    for (i = 0; i < jumlahLomba; i++) {
+        jumlah = 0;
+        dinilai = 0;
+        total = 0;
+        tertinggi = 0;
+        terendah = 100;
+
+        for (j = 0; j < jumlahPeserta; j++) {
+            if (peserta[j].idLomba == lomba[i].id) {
+                jumlah++;
+
+                if (peserta[j].sudahDinilai == 1) {
+                    dinilai++;
+
+                    total += peserta[j].nilai;
+
+                    if (peserta[j].nilai > tertinggi) {
+                        tertinggi = peserta[j].nilai;
+                    }
+
+                    if (peserta[j].nilai < terendah) {
+                        terendah = peserta[j].nilai;
+                    }
+                }
+            }
+        }
+
+        printf("\nLomba          : %s\n", lomba[i].nama);
+        printf("Jumlah peserta : %d\n", jumlah);
+        printf("Sudah dinilai  : %d\n", dinilai);
+
+        if (dinilai > 0) {
+            printf("Rata-rata      : %.2f\n", total / dinilai);
+            printf("Nilai tertinggi: %.2f\n", tertinggi);
+            printf("Nilai terendah : %.2f\n", terendah);
+        } else {
+            printf("Belum ada nilai.\n");
+        }
+    }
+}
+
+// Menu utama program
+int main() {
+    int pilihan;
+
+    do {
+        printf("\n====================================\n");
+        printf(" SISTEM MANAJEMEN PERLOMBAAN MAHASISWA\n");
+        printf("====================================\n");
+        printf("1. Tambah Perlombaan\n");
+        printf("2. Tampilkan Perlombaan\n");
+        printf("3. Tambah Peserta\n");
+        printf("4. Tampilkan Peserta\n");
+        printf("5. Tambah Nilai\n");
+        printf("6. Ranking Peserta\n");
+        printf("7. Cari Peserta berdasarkan NIM\n");
+        printf("8. Rekap Nilai\n");
+        printf("9. Keluar\n");
+        printf("Pilih menu: ");
+
+        scanf("%d", &pilihan);
+
+        switch (pilihan) {
+            case 1:
+                tambahLomba();
+                break;
+
+            case 2:
+                tampilLomba();
+                break;
+
+            case 3:
+                tambahPeserta();
+                break;
+
+            case 4:
+                tampilPeserta();
+                break;
+
+            case 5:
+                tambahNilai();
+                break;
+
+            case 6:
+                rankingPeserta();
+                break;
+
+            case 7:
+                cariPeserta();
+                break;
+
+            case 8:
+                rekapNilai();
+                break;
+
+            case 9:
+                printf("Terima kasih, SEMANGAT SELALU\n");
+                break;
+
+            default:
+                printf("Pilihan tidak valid!\n");
+        }
+
+    } while (pilihan != 9);
+
+    return 0;
+}
