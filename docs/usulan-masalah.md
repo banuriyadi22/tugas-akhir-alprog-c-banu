@@ -21,11 +21,12 @@ Panitia perlombaan mahasiswa perlu mengelola data lomba, peserta, dan nilai. Jik
 **Skenario:** satu kegiatan mahasiswa mengadakan beberapa lomba. Panitia harus mendaftarkan peserta, mencatat nilai, lalu mengumumkan peringkat tiap lomba. Semakin banyak peserta, semakin besar risiko salah catat dan salah urut jika dikerjakan manual.
 
 **Pengalaman pribadi:** Saya pernah mengalami kendala saat mengadakan event
-perlombaan. Ada peserta yang menggunakan NIM yang sama dengan peserta lain,
+perlombaan. Ada peserta yang mendaftar dengan penulisan NIS yang typo, 
 sehingga data harus diperiksa ulang. Mencari data seorang peserta juga memakan waktu
 lama karena daftar harus dicek satu per satu. Selain itu, terjadi kesalahan
 saat mengurutkan peringkat serta saat menghitung rata-rata, nilai tertinggi, dan
-nilai terendah. Dari pengalaman tersebut, saya merancang program yang dapat menolak
+nilai terendah. Dari pengalaman tersebut, karena saya juga sudah menjadi mahasiswa
+saya merancang program yang dapat menolak
 NIM ganda, mencari peserta berdasarkan NIM, dan menyusun peringkat serta rekap nilai
 secara otomatis.
 
@@ -56,7 +57,7 @@ Program juga memvalidasi pilihan menu, input angka pada ID dan nilai, ID yang ti
 - Belum ada fitur hapus data dan ubah data (kecuali nilai).
 - Format tanggal belum divalidasi.
 
-## 6. Rencana Data
+## 6. Rencana 'Struct'
 
 Data disimpan dalam array of struct: `lomba[100]` dan `peserta[100]`. Keduanya dihubungkan lewat `idLomba`.
 
@@ -74,4 +75,10 @@ Data disimpan dalam array of struct: `lomba[100]` dan `peserta[100]`. Keduanya d
 
 ## 7. Sorting
 
+Tertera pada baris ke 253-261, saya menggunakan 'Bubble sorting' untuk mengurutkan peserta dari nilai tertinggi ke terendah
+
 ## 8. Searching
+
+- Tertera pada baris ke 53-61, saya memakai `cariIndexLomba` untuk mencari posisi data lomba berdasarkan ID Lomba
+- Tertera pada baris ke 63-71, saya memakai `cariIndexPeserta` untuk mencari posisi data peserta berdasarkan ID Peserta
+- Tertera pada baris ke 276-206, saya memakai `cariPeserta` untuk mencari dan menampilkan informasi peserta berdasarkan NIM
